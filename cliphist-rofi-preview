@@ -1,0 +1,21 @@
+#!/bin/bash
+
+cache="$HOME/.cache/cliphist"
+
+mkdir -p "$cache"
+
+cliphist list | while read -r line; do
+    id=$(echo "$line" | cut -d'	' -f1)
+
+    if cliphist decode <<< "$line" | file - | grep -q image; then
+        img="$cache/$id.png"
+        cliphist decode <<< "$line" > "$img"
+        echo -e "$line\0icon\x1f$img"
+    else
+        echo "$line"
+    fi
+done | rofi \
+    -dmenu \
+    -show-icons \
+    -p "Clipboard" |
+cliphist decode | wl-copy

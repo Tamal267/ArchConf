@@ -1,0 +1,51 @@
+* {
+    background-image: none;
+    font-family: "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 14px;
+}
+
+window {
+    background-color: rgba(24, 24, 27, 0.85); /* Dark blur overlay */
+}
+
+button {
+    color: #ffffff;
+    background-color: rgba(39, 39, 42, 1);
+    border: 2px solid rgba(63, 63, 70, 1);
+    border-radius: 10px;
+    margin: 15px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:focus, button:active, button:hover {
+    background-color: rgba(117, 241, 250, 1); /* Highlight color */
+    color: #000000;
+    border: 2px solid rgba(117, 241, 250, 1);
+}
+
+/* --- Map your JSON labels to built-in system icons --- */
+#lock {
+    background-image: url("/usr/share/wlogout/icons/lock.png");
+}
+
+#logout {
+    background-image: url("/usr/share/wlogout/icons/logout.png");
+}
+
+#suspend {
+    background-image: url("/usr/share/wlogout/icons/suspend.png");
+}
+
+#hibernate {
+    background-image: url("/usr/share/wlogout/icons/hibernate.png");
+}
+
+#shutdown {
+    background-image: url("/usr/share/wlogout/icons/shutdown.png");
+}
+
+#reboot {
+    background-image: url("/usr/share/wlogout/icons/reboot.png");
+}
